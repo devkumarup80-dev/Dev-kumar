@@ -1,2 +1,2 @@
 # Dev-kumar
-Entrepreneur, innovator 
+Entrepreneur, innovator,MBA
