@@ -1,0 +1,4626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — India's AI Personal Stylist & Appearance Intelligence Platform</title>
+    <meta name="description" content="AURA is India's first AI-powered Personal Appearance Intelligence Platform. Your private AI stylist, grooming coach, and smart shopping engine — all in one app.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A0A0A;
+            --secondary: #1A1A2E;
+            --accent-gold: #C9A84C;
+            --accent-gold-light: #E8C97A;
+            --accent-gold-dark: #9A7A2E;
+            --accent-purple: #6C5CE7;
+            --accent-rose: #E84393;
+            --accent-teal: #00B4D8;
+            --surface-dark: #111827;
+            --surface-card: #1F2937;
+            --surface-glass: rgba(255, 255, 255, 0.05);
+            --surface-glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --text-gold: #C9A84C;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(201, 168, 76, 0.3);
+            --gradient-gold: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #9A7A2E 100%);
+            --gradient-hero: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 50%, #16213E 100%);
+            --gradient-card: linear-gradient(145deg, #1F2937 0%, #111827 100%);
+            --shadow-gold: 0 0 30px rgba(201, 168, 76, 0.15);
+            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Space Grotesk', 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+        ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gold {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============================================
+           SCROLLBAR
+        ============================================ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gold-dark);
+            border-radius: var(--radius-full);
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-tagline {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: block;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gradient-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-secondary {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-nav-secondary:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0);
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-gold);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-large {
+            padding: 16px 36px;
+            font-size: 16px;
+            border-radius: var(--radius-full);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-bg-orb-1 {
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .hero-bg-orb-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: orbFloat 6s ease-in-out infinite reverse;
+        }
+
+        .hero-bg-orb-3 {
+            position: absolute;
+            top: 40%;
+            left: 30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 180, 216, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: orbFloat 10s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-full);
+            padding: 8px 16px;
+            margin-bottom: 28px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-headline {
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-subheadline {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 500px;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 56px;
+            flex-wrap: wrap;
+        }
+
+        .hero-store-badges {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-glass);
+            border: 1px solid var(--surface-glass-border);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .store-badge:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--border-gold);
+            transform: translateY(-2px);
+        }
+
+        .store-badge-icon {
+            font-size: 20px;
+        }
+
+        .store-badge-text {
+            line-height: 1.2;
+        }
+
+        .store-badge-sub {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .store-badge-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .hero-social-proof {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-proof-avatars {
+            display: flex;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            overflow: hidden;
+            margin-left: -8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .avatar:first-child { margin-left: 0; }
+        .avatar-1 { background: linear-gradient(135deg, #6C5CE7, #a29bfe); color: white; }
+        .avatar-2 { background: linear-gradient(135deg, #E84393, #fd79a8); color: white; }
+        .avatar-3 { background: linear-gradient(135deg, #00B4D8, #48cae4); color: white; }
+        .avatar-4 { background: linear-gradient(135deg, #C9A84C, #E8C97A); color: var(--primary); }
+        .avatar-5 { background: linear-gradient(135deg, #2d3436, #636e72); color: white; }
+
+        .social-proof-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .social-proof-number {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-phone-mockup {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .phone-frame {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: 44px;
+            padding: 12px;
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            background: var(--surface-dark);
+            border-radius: 36px;
+            overflow: hidden;
+            aspect-ratio: 9/19;
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 12px;
+            z-index: 10;
+        }
+
+        .phone-content {
+            padding: 52px 16px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .app-header-mini {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-greeting {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .app-greeting-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .app-avatar-mini {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .ai-card {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(108, 92, 231, 0.05));
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .ai-card-label {
+            font-size: 9px;
+            color: #a29bfe;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ai-card-content {
+            font-size: 12px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .weather-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 180, 216, 0.1);
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 10px;
+            color: var(--accent-teal);
+            margin-top: 4px;
+        }
+
+        .outfit-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .outfit-item-mini {
+            flex: 1;
+            background: var(--surface-card);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .outfit-emoji {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .outfit-label {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        .score-bar {
+            background: var(--surface-card);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .score-bar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .score-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .score-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .score-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius-full);
+            height: 4px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: var(--radius-full);
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .grooming-mini {
+            background: linear-gradient(135deg, rgba(232, 67, 147, 0.1), rgba(232, 67, 147, 0.02));
+            border: 1px solid rgba(232, 67, 147, 0.2);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grooming-mini-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(232, 67, 147, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .grooming-mini-text {
+            flex: 1;
+        }
+
+        .grooming-mini-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .grooming-mini-sub {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        /* Floating cards around phone */
+        .float-card {
+            position: absolute;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 12px;
+            box-shadow: var(--shadow-card);
+            animation: floatCard 4s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .float-card-1 {
+            top: 10%;
+            left: -30%;
+            animation-delay: 0s;
+        }
+
+        .float-card-2 {
+            bottom: 20%;
+            right: -25%;
+            animation-delay: 2s;
+        }
+
+        .float-card-3 {
+            top: 50%;
+            left: -35%;
+            animation-delay: 1s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-card-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+
+        .float-card-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .float-card-sub {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .float-card-accent {
+            color: var(--accent-gold);
+        }
+
+        /* ============================================
+           TRUST BAR
+        ============================================ */
+        .trust-bar {
+            background: var(--surface-dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .trust-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .trust-item-icon {
+            font-size: 18px;
+        }
+
+        .trust-item strong {
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           PROBLEM SECTION
+        ============================================ */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+        }
+
+        .section-tag::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent-gold);
+        }
+
+        .section-headline {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .section-subheadline {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .problem-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+
+        .problem-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .problem-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .problem-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           HOW IT WORKS
+        ============================================ */
+        .how-it-works {
+            background: var(--surface-dark);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 64px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .step-card:hover .step-number {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           FEATURES SECTION
+        ============================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 64px;
+        }
+
+        .feature-card-large {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            grid-column: span 1;
+        }
+
+        .feature-card-large.span-2 {
+            grid-column: span 2;
+        }
+
+        .feature-card-large:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .feature-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .icon-gold { background: rgba(201, 168, 76, 0.15); }
+        .icon-purple { background: rgba(108, 92, 231, 0.15); }
+        .icon-teal { background: rgba(0, 180, 216, 0.15); }
+        .icon-rose { background: rgba(232, 67, 147, 0.15); }
+        .icon-green { background: rgba(0, 196, 154, 0.15); }
+
+        .feature-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '✦';
+            color: var(--accent-gold);
+            font-size: 10px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .feature-visual {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            opacity: 0.05;
+            font-size: 120px;
+        }
+
+        /* ============================================
+           AI INTELLIGENCE SECTION
+        ============================================ */
+        .ai-section {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 60%);
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 32px;
+        }
+
+        .ai-tag {
+            background: var(--surface-glass);
+            border: 1px solid var(--surface-glass-border);
+            border-radius: var(--radius-full);
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .ai-tag:hover {
+            background: rgba(201, 168, 76, 0.1);
+            border-color: var(--border-gold);
+            color: var(--text-primary);
+        }
+
+        .ai-visual-panel {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .ai-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ai-panel-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .ai-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .ai-dot-red { background: #FF5F57; }
+        .ai-dot-yellow { background: #FFBD2E; }
+        .ai-dot-green { background: #28CA42; }
+
+        .ai-panel-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            flex: 1;
+            text-align: center;
+        }
+
+        .recommendation-item {
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .recommendation-item:hover {
+            border-color: var(--border-gold);
+        }
+
+        .rec-item-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .rec-item-content {
+            flex: 1;
+        }
+
+        .rec-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .rec-item-reason {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .rec-item-score {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .rec-score-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .rec-score-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .rec-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-full);
+            padding: 2px 8px;
+            font-size: 9px;
+            color: var(--accent-gold);
+            margin-top: 6px;
+        }
+
+        /* ============================================
+           SHOPPING INTEGRATION
+        ============================================ */
+        .shopping-section {
+            background: var(--primary);
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .marketplace-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .marketplace-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+        }
+
+        .marketplace-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .marketplace-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .marketplace-tier {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+        }
+
+        .tier-1 {
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--accent-gold);
+        }
+
+        .tier-2 {
+            background: rgba(108, 92, 231, 0.1);
+            color: #a29bfe;
+        }
+
+        .tier-3 {
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--accent-teal);
+        }
+
+        .integration-explain {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .integration-tiers {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .integration-tier {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--surface-dark);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .tier-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            margin: 0 auto 12px;
+        }
+
+        .tier-badge-1 { background: var(--gradient-gold); color: var(--primary); }
+        .tier-badge-2 { background: rgba(108, 92, 231, 0.2); color: #a29bfe; border: 1px solid rgba(108, 92, 231, 0.3); }
+        .tier-badge-3 { background: rgba(0, 180, 216, 0.2); color: var(--accent-teal); border: 1px solid rgba(0, 180, 216, 0.3); }
+        .tier-badge-4 { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); border: 1px solid var(--border); }
+
+        .tier-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tier-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           GROOMING SECTION
+        ============================================ */
+        .grooming-section {
+            background: var(--surface-dark);
+        }
+
+        .grooming-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .routine-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .routine-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(232, 67, 147, 0.3);
+        }
+
+        .routine-emoji {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .routine-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .routine-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .routine-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .routine-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .step-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-rose);
+            flex-shrink: 0;
+        }
+
+        .safety-notice {
+            background: rgba(201, 168, 76, 0.05);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin-top: 48px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .safety-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .safety-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .safety-text strong {
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ============================================
+           PRIVACY SECTION
+        ============================================ */
+        .privacy-section {
+            background: var(--primary);
+        }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .privacy-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .privacy-pillar {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .privacy-pillar:hover {
+            border-color: var(--border-gold);
+        }
+
+        .privacy-pillar-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .privacy-pillar-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .privacy-pillar-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .consent-flow {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+        }
+
+        .consent-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .consent-step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .consent-step-num {
+            width: 28px;
+            height: 28px;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .consent-step-content {
+            flex: 1;
+        }
+
+        .consent-step-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .consent-step-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PRICING SECTION
+        ============================================ */
+        .pricing-section {
+            background: var(--surface-dark);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .pricing-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 1px var(--accent-gold), var(--shadow-gold);
+        }
+
+        .pricing-popular {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-gold);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: var(--radius-full);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .pricing-plan-name {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .pricing-amount {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .pricing-currency {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .pricing-number {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .pricing-period {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .pricing-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .pricing-check {
+            color: var(--accent-gold);
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pricing-x {
+            color: var(--text-muted);
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pricing-cta {
+            margin-top: auto;
+        }
+
+        .btn-pricing {
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .btn-pricing-primary {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            border: none;
+        }
+
+        .btn-pricing-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-pricing-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-pricing-secondary:hover {
+            border-color: var(--border-gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        /* ============================================
+           STATS SECTION
+        ============================================ */
+        .stats-section {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 52px;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .stat-sublabel {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+        ============================================ */
+        .testimonials-section {
+            background: var(--primary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .testimonial-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-quote {
+            font-size: 40px;
+            color: var(--accent-gold);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .testimonial-author-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 12px;
+        }
+
+        /* ============================================
+           MVP ROADMAP
+        ============================================ */
+        .roadmap-section {
+            background: var(--surface-dark);
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            margin-top: 64px;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, var(--border-gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .roadmap-item {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            align-items: start;
+            margin-bottom: 48px;
+        }
+
+        .roadmap-content {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: var(--transition);
+        }
+
+        .roadmap-content:hover {
+            border-color: var(--border-gold);
+        }
+
+        .roadmap-content.right {
+            text-align: left;
+        }
+
+        .roadmap-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            margin-top: 28px;
+            flex-shrink: 0;
+        }
+
+        .roadmap-phase {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .roadmap-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .roadmap-features li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .roadmap-features li::before {
+            content: '→';
+            color: var(--accent-gold);
+            font-size: 11px;
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        .cta-section {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-headline {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .cta-subheadline {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-fine-print {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--primary);
+            border-top: 1px solid var(--border);
+            padding: 80px 0 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            border-color: var(--border-gold);
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        .footer-col-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .footer-legal a:hover {
+            color: var(--text-secondary);
+        }
+
+        .footer-india {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ============================================
+           WAITLIST / EARLY ACCESS MODAL
+        ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-gold), var(--shadow-card);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            border-color: var(--border-gold);
+        }
+
+        .modal-logo {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .modal-headline {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-subheadline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-select {
+            width: 100%;
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        .form-select:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .form-select option {
+            background: var(--surface-dark);
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .form-fine-print {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .modal-success {
+            text-align: center;
+            display: none;
+        }
+
+        .modal-success-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .modal-success-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-success-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+        ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+        .fade-in-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================================
+           MOBILE MENU
+        ============================================ */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--primary);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 28px;
+            font-family: var(--font-display);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 60px;
+            }
+
+            .hero-subheadline {
+                max-width: 100%;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-social-proof {
+                justify-content: center;
+            }
+
+            .hero-phone-mockup {
+                max-width: 300px;
+            }
+
+            .float-card {
+                display: none;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card-large.span-2 {
+                grid-column: span 1;
+            }
+
+            .ai-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .marketplace-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .integration-tiers {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .grooming-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .privacy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .roadmap-timeline::before {
+                display: none;
+            }
+
+            .roadmap-item {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .roadmap-dot {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .btn-nav-secondary {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 72px 0;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .marketplace-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .integration-tiers {
+                grid-template-columns: 1fr;
+            }
+
+            .grooming-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-store-badges {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .privacy-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 32px 24px;
+            }
+
+            .trust-bar-container {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .marketplace-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* ============================================
+           UTILITY
+        ============================================ */
+        .text-center { text-align: center; }
+        .mt-8 { margin-top: 8px; }
+        .mt-16 { margin-top: 16px; }
+        .mt-24 { margin-top: 24px; }
+        .mt-32 { margin-top: 32px; }
+        .mt-48 { margin-top: 48px; }
+        .mt-64 { margin-top: 64px; }
+        .mb-8 { margin-bottom: 8px; }
+        .mb-16 { margin-bottom: 16px; }
+        .mb-24 { margin-bottom: 24px; }
+        .mb-32 { margin-bottom: 32px; }
+
+        /* ============================================
+           COMPARISON TABLE
+        ============================================ */
+        .comparison-section {
+            background: var(--secondary);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 48px;
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            padding: 20px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th:first-child {
+            text-align: left;
+            width: 35%;
+        }
+
+        .comparison-table th.aura-col {
+            color: var(--accent-gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .comparison-table td {
+            padding: 16px 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .comparison-table td.aura-col {
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .comp-yes { color: #28CA42; font-size: 18px; }
+        .comp-no { color: #636e72; font-size: 16px; }
+        .comp-partial { color: var(--accent-gold); font-size: 14px; }
+
+        /* ============================================
+           ACCORDION / FAQ
+        ============================================ */
+        .faq-section {
+            background: var(--primary);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-list {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.open {
+            border-color: var(--border-gold);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            background: var(--surface-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .faq-item.open .faq-toggle {
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--accent-gold);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding-bottom: 20px;
+        }
+
+        .faq-answer p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Announcing banner */
+        .announcing-banner {
+            background: linear-gradient(90deg, rgba(108, 92, 231, 0.15), rgba(201, 168, 76, 0.1), rgba(108, 92, 231, 0.15));
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 10px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .announcing-banner a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .announcing-banner a:hover {
+            text-decoration: underline;
+        }
+
+        /* Progress bar for score animations */
+        .animated-bar {
+            animation: fillBar 2s ease forwards;
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        /* Notification dot */
+        .notif-dot {
+            width: 8px;
+            height: 8px;
+            background: #28CA42;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        /* India map placeholder */
+        .india-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 153, 51, 0.1);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+            border-radius: var(--radius-full);
+            padding: 4px 12px;
+            font-size: 11px;
+            color: #FF9933;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BANNER -->
+    <div class="announcing-banner">
+        🚀 Early access waitlist is now open — <a href="#" onclick="openModal(event)">Join 2,800+ users on the waitlist</a> · India-first launch Q3 2025
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-mark">A</div>
+                <div>
+                    <span class="logo-text">AURA</span>
+                    <span class="logo-tagline">Appearance Intelligence</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#grooming">Grooming</a></li>
+                <li><a href="#shopping">Shopping</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="#" class="btn-nav-secondary" onclick="openModal(event)">Sign In</a>
+                <a href="#" class="btn-primary" onclick="openModal(event)">
+                    Join Waitlist
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+        <a href="#features" onclick="toggleMobileMenu()">Features</a>
+        <a href="#grooming" onclick="toggleMobileMenu()">Grooming</a>
+        <a href="#shopping" onclick="toggleMobileMenu()">Shopping</a>
+        <a href="#privacy" onclick="toggleMobileMenu()">Privacy</a>
+        <a href="#pricing" onclick="toggleMobileMenu()">Pricing</a>
+        <a href="#" onclick="openModal(event); toggleMobileMenu();" class="btn-primary btn-large">Join Waitlist</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-bg-orb-1"></div>
+        <div class="hero-bg-orb-2"></div>
+        <div class="hero-bg-orb-3"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    India's First Appearance Intelligence Platform
+                </div>
+
+                <h1 class="hero-headline">
+                    Your Private<br>
+                    <span class="text-gold">AI Stylist</span><br>
+                    Lives Here.
+                </h1>
+
+                <p class="hero-subheadline">
+                    AURA understands your wardrobe, skin, grooming needs, budget, weather, and occasion — then tells you exactly what to wear, buy, and avoid. Built for India. Powered by AI.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#" class="btn-primary btn-large" onclick="openModal(event)">
+                        Get Early Access — Free
+                    </a>
+                    <a href="#features" class="btn-secondary btn-large">
+                        See How It Works
+                    </a>
+                </div>
+
+                <div class="hero-store-badges">
+                    <div class="store-badge">
+                        <span class="store-badge-icon">🍎</span>
+                        <div class="store-badge-text">
+                            <div class="store-badge-sub">Coming to</div>
+                            <div class="store-badge-name">App Store</div>
+                        </div>
+                    </div>
+                    <div class="store-badge">
+                        <span class="store-badge-icon">▶</span>
+                        <div class="store-badge-text">
+                            <div class="store-badge-sub">Coming to</div>
+                            <div class="store-badge-name">Google Play</div>
+                        </div>
+                    </div>
+                    <div class="india-badge">
+                        🇮🇳 India First
+                    </div>
+                </div>
+
+                <div class="hero-social-proof" style="margin-top: 32px;">
+                    <div class="social-proof-avatars">
+                        <div class="avatar avatar-1">R</div>
+                        <div class="avatar avatar-2">P</div>
+                        <div class="avatar avatar-3">A</div>
+                        <div class="avatar avatar-4">S</div>
+                        <div class="avatar avatar-5">V</div>
+                    </div>
+                    <div class="social-proof-text">
+                        <span class="social-proof-number">2,800+</span> people on the waitlist.<br>
+                        ⭐️⭐️⭐️⭐️⭐️ from early testers.
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO PHONE MOCKUP -->
+            <div class="hero-visual">
+                <!-- Floating cards -->
+                <div class="float-card float-card-1">
+                    <div class="float-card-label">Outfit Score</div>
+                    <div class="float-card-value float-card-accent">94/100</div>
+                    <div class="float-card-sub">Perfect for today 🌤️</div>
+                </div>
+
+                <div class="float-card float-card-2">
+                    <div class="float-card-label">Budget Saved</div>
+                    <div class="float-card-value float-card-accent">₹3,200</div>
+                    <div class="float-card-sub">vs. what you were going to buy</div>
+                </div>
+
+                <div class="float-card float-card-3">
+                    <div class="float-card-label">Skin Match</div>
+                    <div class="float-card-value float-card-accent">Warm Neutral</div>
+                    <div class="float-card-sub">Best: Earth tones, Navy, Olive</div>
+                </div>
+
+                <div class="hero-phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            <div class="phone-content">
+                                <!-- App Header -->
+                                <div class="app-header-mini">
+                                    <div>
+                                        <div class="app-greeting">Good morning,</div>
+                                        <div class="app-greeting-name">Rahul 👋</div>
+                                    </div>
+                                    <div class="app-avatar-mini">R</div>
+                                </div>
+
+                                <!-- AI Card -->
+                                <div class="ai-card">
+                                    <div class="ai-card-label">
+                                        ✨ AI Stylist
+                                    </div>
+                                    <div class="ai-card-content">
+                                        Navy linen shirt + beige chinos works perfectly for your team meeting. The fabric suits Mumbai's humidity today.
+                                    </div>
+                                    <div class="weather-chip">🌡️ 31°C · Humid · Mumbai</div>
+                                </div>
+
+                                <!-- Outfit Row -->
+                                <div class="outfit-row">
+                                    <div class="outfit-item-mini">
+                                        <span class="outfit-emoji">👔</span>
+                                        <div class="outfit-label">Navy Shirt</div>
+                                    </div>
+                                    <div class="outfit-item-mini">
+                                        <span class="outfit-emoji">👖</span>
+                                        <div class="outfit-label">Beige Chinos</div>
+                                    </div>
+                                    <div class="outfit-item-mini">
+                                        <span class="outfit-emoji">👞</span>
+                                        <div class="outfit-label">Derby Shoes</div>
+                                    </div>
+                                </div>
+
+                                <!-- Score Bar -->
+                                <div class="score-bar">
+                                    <div class="score-bar-top">
+                                        <span class="score-label">Outfit Match Score</span>
+                                        <span class="score-value">94</span>
+                                    </div>
+                                    <div class="score-track">
+                                        <div class="score-fill" style="width: 94%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Grooming reminder -->
+                                <div class="grooming-mini">
+                                    <div class="grooming-mini-icon">🧴</div>
+                                    <div class="grooming-mini-text">
+                                        <div class="grooming-mini-title">Morning routine reminder</div>
+                                        <div class="grooming-mini-sub">SPF 50 · Beard oil · Roll-on</div>
+                                    </div>
+                                    <span>→</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="trust-bar-container">
+            <div class="trust-item">
+                <span class="trust-item-icon">🔒</span>
+                <span><strong>Privacy-First.</strong> Your data stays yours.</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-item-icon">🤖</span>
+                <span><strong>AI-Powered.</strong> Not rule-based guessing.</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-item-icon">🇮🇳</span>
+                <span><strong>India-First.</strong> Built for Indian culture, climate & budgets.</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-item-icon">⚡</span>
+                <span><strong>No diagnosis.</strong> No medical claims. Ever.</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-item-icon">🛒</span>
+                <span><strong>Honest shopping.</strong> Commission never beats quality.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM SECTION -->
+    <section class="section" id="problem">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">The Problem</div>
+                <h2 class="section-headline">
+                    Why Looking Good in India<br>
+                    Is <span class="text-gold">Harder Than It Should Be</span>
+                </h2>
+                <p class="section-subheadline" style="margin: 0 auto;">
+                    You have a wardrobe full of clothes but nothing to wear. You buy grooming products that don't work for your skin. You overspend on fashion without a plan.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card fade-in fade-in-delay-1">
+                    <div class="problem-icon">👗</div>
+                    <h3 class="problem-title">The Full Wardrobe, Nothing to Wear Problem</h3>
+                    <p class="problem-desc">The average Indian professional owns 60+ clothing items but struggles to put together 5 confident, complete outfits. No system. No intelligence. Just chaos.</p>
+                </div>
+                <div class="problem-card fade-in fade-in-delay-2">
+                    <div class="problem-icon">🧴</div>
+                    <h3 class="problem-title">Grooming Product Confusion</h3>
+                    <p class="problem-desc">The Indian grooming market has 10,000+ products across 500+ brands. Most men don't know what suits their skin type, beard profile, or climate. They buy randomly.</p>
+                </div>
+                <div class="problem-card fade-in fade-in-delay-3">
+                    <div class="problem-icon">💸</div>
+                    <h3 class="problem-title">The Duplicate Purchase Problem</h3>
+                    <p class="problem-desc">₹8,000 to ₹25,000 wasted every year buying clothes and products that duplicate what you already own, don't fit your style, or don't work for your skin.</p>
+                </div>
+                <div class="problem-card fade-in fade-in-delay-1">
+                    <div class="problem-icon">🛍️</div>
+                    <h3 class="problem-title">Shopping Without Intelligence</h3>
+                    <p class="problem-desc">Marketplaces show you what's popular and what earns them commission — not what suits your skin tone, body shape, occasion, region, or actual budget.</p>
+                </div>
+                <div class="problem-card fade-in fade-in-delay-2">
+                    <div class="problem-icon">📍</div>
+                    <h3 class="problem-title">One-Size Advice Doesn't Fit India</h3>
+                    <p class="problem-desc">A Mumbai summer outfit is useless in Delhi winters. North Indian wedding wear differs from South Indian function attire. No global stylist app understands this.</p>
+                </div>
+                <div class="problem-card fade-in fade-in-delay-3">
+                    <div class="problem-icon">😰</div>
+                    <h3 class="problem-title">Appearance Anxiety is Real</h3>
+                    <p class="problem-desc">64% of young urban Indians say they lack confidence in their appearance at work, interviews, and social events. This has a measurable impact on career and relationships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-it-works" id="how">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">How It Works</div>
+                <h2 class="section-headline">
+                    Four Steps to Your<br>
+                    <span class="text-gold">Best Appearance. Every Day.</span>
+                </h2>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card fade-in fade-in-delay-1">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Build Your Profile</h3>
+                    <p class="step-desc">Tell AURA about yourself — profession, city, lifestyle, budget, occasion calendar, and style goals. Skin and grooming profile is always optional and consent-based.</p>
+                </div>
+                <div class="step-card fade-in fade-in-delay-2">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Upload Your Wardrobe</h3>
+                    <p class="step-desc">Photograph your clothes, shoes, and accessories. AURA's AI classifies everything — color, category, fit, fabric, occasion-suitability — automatically.</p>
+                </div>
+                <div class="step-card fade-in fade-in-delay-3">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Get Daily Intelligence</h3>
+                    <p class="step-desc">Each morning, AURA considers your calendar, today's weather, your location, and your existing wardrobe — then tells you exactly what to wear and why.</p>
+                </div>
+                <div class="step-card fade-in fade-in-delay-4">
+                    <div class="step-number">04</div>
+                    <h3 class="step-title">Shop Smarter</h3>
+                    <p class="step-desc">When something's missing, AURA shows you exactly what to buy, where to buy it, at what price — from verified retailers with honest partner labeling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Platform Features</div>
+                <h2 class="section-headline">
+                    Not a Wardrobe App.<br>
+                    <span class="text-gold">An Intelligence Platform.</span>
+                </h2>
+                <p class="section-subheadline" style="margin: 0 auto; margin-top: 16px;">
+                    Six AI engines working together — so you always know what to wear, buy, and avoid.
+                </p>
+            </div>
+
+            <div class="features-grid" style="margin-top: 64px;">
+
+                <!-- Feature 1: AI Stylist -->
+                <div class="feature-card-large fade-in">
+                    <div class="feature-card-icon icon-gold">✨</div>
+                    <h3 class="feature-card-title">AI Personal Stylist</h3>
+                    <p class="feature-card-desc">Your private stylist that knows your wardrobe, body, climate, occasion, and budget — and explains every recommendation in plain language.</p>
+                    <ul class="feature-list">
+                        <li>Daily outfit recommendation with weather-awareness</li>
+                        <li>Occasion planner — interviews, weddings, dates, travel</li>
+                        <li>Color theory and skin-tone compatibility</li>
+                        <li>Body-shape and fit guidance</li>
+                        <li>Every recommendation explained, never a black box</li>
+                        <li>Regional and cultural dress-code awareness</li>
+                    </ul>
+                    <div class="feature-visual">✨</div>
+                </div>
+
+                <!-- Feature 2: Digital Wardrobe -->
+                <div class="feature-card-large fade-in fade-in-delay-1">
+                    <div class="feature-card-icon icon-purple">👗</div>
+                    <h3 class="feature-card-title">Smart Digital Wardrobe</h3>
+                    <p class="feature-card-desc">Upload your clothes once. AURA classifies, organizes, and tracks everything — and tells you what's missing, underused, or overdue for replacement.</p>
+                    <ul class="feature-list">
+                        <li>AI clothing classification from photos</li>
+                        <li>Wardrobe analytics — cost per wear, frequency</li>
+                        <li>Gap analysis — what you're actually missing</li>
+                        <li>Outfit calendar and history</li>
+                        <li>Packing assistant for travel</li>
+                        <li>Duplicate detection before you buy</li>
+                    </ul>
+                    <div class="feature-visual">👗</div>
+                </div>
+
+                <!-- Feature 3: Find This Look - Span 2 -->
+                <div class="feature-card-large span-2 fade-in">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+                        <div>
+                            <div class="feature-card-icon icon-teal">📸</div>
+                            <h3 class="feature-card-title">"Find This Look" — Visual Shopping</h3>
+                            <p class="feature-card-desc">Screenshot any look from Instagram, Pinterest, a movie scene, or a store — and AURA breaks it down item by item, finds similar products within your budget, and shows what you already own that matches the vibe.</p>
+                            <ul class="feature-list">
+                                <li>Upload any fashion image or inspiration</li>
+                                <li>AI detects category, color, pattern, style, fabric appearance</li>
+                                <li>Find exact match, similar style, or budget version</li>
+                                <li>Build outfit under ₹1,500 / ₹3,000 / ₹8,000 / ₹25,000+</li>
+                                <li>Traditional, modest, or climate-appropriate versions</li>
+                                <li>"Already in your wardrobe" alternatives shown first</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div style="background: var(--surface-dark); border-radius: var(--radius-lg); padding: 24px; border: 1px solid var(--border);">
+                                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em;">Find This Look Breakdown</div>
+                                
+                                <div style="display: flex; gap: 12px; margin-bottom: 12px; background: var(--surface-card); border-radius: 12px; padding: 12px; align-items: center;">
+                                    <div style="width: 40px; height: 40px; background: rgba(0,180,216,0.1); border-radius: 8px; display:flex;align-items:center;justify-content:center; font-size:20px;">👔</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:13px;font-weight:600;">White Oxford Shirt</div>
+                                        <div style="font-size:11px;color:var(--text-muted);">From ₹799 on Myntra</div>
+                                    </div>
+                                    <div style="font-size:11px;color:var(--accent-gold);background:rgba(201,168,76,0.1);padding:3px 8px;border-radius:6px;">In Wardrobe</div>
+                                </div>
+
+                                <div style="display: flex; gap: 12px; margin-bottom: 12px; background: var(--surface-card); border-radius: 12px; padding: 12px; align-items: center;">
+                                    <div style="width: 40px; height: 40px; background: rgba(108,92,231,0.1); border-radius: 8px; display:flex;align-items:center;justify-content:center; font-size:20px;">👖</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:13px;font-weight:600;">Slim Chinos, Camel</div>
+                                        <div style="font-size:11px;color:var(--text-muted);">From ₹1,299 on AJIO</div>
+                                    </div>
+                                    <div style="font-size:11px;color:#a29bfe;background:rgba(108,92,231,0.1);padding:3px 8px;border-radius:6px;">Best Match</div>
+                                </div>
+
+                                <div style="display: flex; gap: 12px; margin-bottom: 16px; background: var(--surface-card); border-radius: 12px; padding: 12px; align-items: center;">
+                                    <div style="width: 40px; height: 40px; background: rgba(232,67,147,0.1); border-radius: 8px; display:flex;align-items:center;justify-content:center; font-size:20px;">⌚</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:13px;font-weight:600;">Brown Leather Watch</div>
+                                        <div style="font-size:11px;color:var(--text-muted);">From ₹2,499 on Amazon</div>
+                                    </div>
+                                    <div style="font-size:11px;color:var(--accent-teal);background:rgba(0,180,216,0.1);padding:3px 8px;border-radius:6px;">Suggested</div>
+                                </div>
+
+                                <div style="background:rgba(201,168,76,0.05);border:1px solid var(--border-gold);border-radius:10px;padding:12px;text-align:center;">
+                                    <div style="font-size:11px;color:var(--text-muted);">Total Outfit Cost</div>
+                                    <div style="font-size:22px;font-weight:800;color:var(--accent-gold);">₹3,798</div>
+                                    <div style="font-size:10px;color:var(--text-muted);">₹2,499 saved vs. your original plan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Grooming -->
+                <div class="feature-card-large fade-in">
+                    <div class="feature-card-icon icon-rose">🧴</div>
+                    <h3 class="feature-card-title">Grooming & Skincare Engine</h3>
+                    <p class="feature-card-desc">A responsible, science-backed grooming coach that builds your routine based on your skin type, climate, beard profile, and budget — never diagnoses, always recommends a dermatologist for medical conditions.</p>
+                    <ul class="feature-list">
+                        <li>Skin type and concern-based product matching</li>
+                        <li>Beard, hair, and scalp routine builder</li>
+                        <li>Ingredient conflict detection and warnings</li>
+                        <li>Budget, mid-range, and premium options always shown</li>
+                        <li>Patch-test guidance and overuse alerts</li>
+                        <li>Always recommends dermatologist for medical concerns</li>
+                    </ul>
+                    <div class="feature-visual">🧴</div>
+                </div>
+
+                <!-- Feature 5: Budget Shopping -->
+                <div class="feature-card-large fade-in fade-in-delay-1">
+                    <div class="feature-card-icon icon-green">💰</div>
+                    <h3 class="feature-card-title">Budget Shopping Intelligence</h3>
+                    <p class="feature-card-desc">Compare prices across India's top marketplaces. Shop smarter with seller trust signals, authenticity flags, return policy indicators, and price-drop alerts — and know our affiliate relationships are always disclosed.</p>
+                    <ul class="feature-list">
+                        <li>Compare across Myntra, Flipkart, AJIO, Amazon India, Nykaa</li>
+                        <li>Seller trust scores and authenticity safety layer</li>
+                        <li>Price-drop alerts on wishlisted items</li>
+                        <li>All partner labels clearly shown — never hidden</li>
+                        <li>Commission never beats product quality in ranking</li>
+                        <li>Cost-per-wear analysis before purchase</li>
+                    </ul>
+                    <div class="feature-visual">💰</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI INTELLIGENCE SECTION -->
+    <section class="section ai-section" id="ai">
+        <div class="section-container">
+            <div class="ai-grid">
+                <div class="fade-in">
+                    <div class="section-tag">AI Architecture</div>
+                    <h2 class="section-headline">
+                        Not Just Rules.<br>
+                        <span class="text-gold">Genuine Intelligence.</span>
+                    </h2>
+                    <p style="font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-top: 20px;">
+                        AURA uses a hybrid AI model — a rules engine for hard constraints (formality, weather, cultural dress codes), a multimodal AI for image understanding and outfit compatibility, and a personalized learning layer that remembers what you liked, wore, returned, and skipped.
+                    </p>
+
+                    <div class="ai-tags">
+                        <span class="ai-tag">Color Theory</span>
+                        <span class="ai-tag">Body Shape Guidance</span>
+                        <span class="ai-tag">Skin-Tone Matching</span>
+                        <span class="ai-tag">Weather Rules</span>
+                        <span class="ai-tag">Occasion Engine</span>
+                        <span class="ai-tag">Cultural Awareness</span>
+                        <span class="ai-tag">Image Recognition</span>
+                        <span class="ai-tag">NLP Conversation</span>
+                        <span class="ai-tag">Ingredient Safety</span>
+                        <span class="ai-tag">Feedback Learning</span>
+                        <span class="ai-tag">Budget Optimizer</span>
+                        <span class="ai-tag">Visual Similarity</span>
+                        <span class="ai-tag">Formality Scoring</span>
+                        <span class="ai-tag">Cost Per Wear</span>
+                    </div>
+                </div>
+
+                <div class="fade-in fade-in-delay-2">
+                    <div class="ai-visual-panel">
+                        <div class="ai-panel-header">
+                            <div class="ai-panel-dots">
+                                <div class="ai-dot ai-dot-red"></div>
+                                <div class="ai-dot ai-dot-yellow"></div>
+                                <div class="ai-dot ai-dot-green"></div>
+                            </div>
+                            <div class="ai-panel-title">AURA Recommendation Engine — Live</div>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="rec-item-thumb icon-gold" style="border-radius: 10px;">👔</div>
+                            <div class="rec-item-content">
+                                <div class="rec-item-title">Navy Linen Shirt</div>
+                                <div class="rec-item-reason">Navy complements your warm-neutral undertone. Linen is optimal for 31°C Mumbai humidity. Business-casual appropriate for your Wednesday meeting.</div>
+                                <div class="rec-badge">✦ Already in wardrobe</div>
+                            </div>
+                            <div class="rec-item-score">
+                                <div class="rec-score-value">97</div>
+                                <div class="rec-score-label">Match</div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-item">
+                            <div class="rec-item-thumb icon-purple" style="border-radius: 10px;">🧴</div>
+                            <div class="rec-item-content">
+                                <div class="rec-item-title">SPF 50 Matte Sunscreen</div>
+                                <div class="rec-item-reason">Your oily skin profile needs a non-comedogenic, matte-finish SPF. UV index is 9 today. The Minimalist SPF 50 suits your budget and skin type.</div>
+                                <div class="rec-badge">✦ ₹299 on Nykaa · Official Partner</div>
+                            </div>
+                            <div class="rec-item-score">
+                                <div class="rec-score-value">93</div>
+                                <div class="rec-score-label">Match</div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-item" style="opacity: 0.6;">
+                            <div class="rec-item-thumb" style="border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 24px; display:flex;align-items:center;justify-content:center;">👟</div>
+                            <div class="rec-item-content">
+                                <div class="rec-item-title">White Derby Shoes</div>
+                                <div class="rec-item-reason">Avoid — too casual for your 3pm client meeting. Your brown loafers score higher for this occasion.</div>
+                                <div class="rec-badge" style="background:rgba(255,80,80,0.1);border-color:rgba(255,80,80,0.3);color:#ff6b6b;">✕ Not recommended today</div>
+                            </div>
+                            <div class="rec-item-score">
+                                <div class="rec-score-value" style="color: #ff6b6b;">42</div>
+                                <div class="rec-score-label">Match</div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(201, 168, 76, 0.05); border: 1px solid var(--border-gold); border-radius: 10px; padding: 12px; text-align: center; margin-top: 4px;">
+                            <div style="font-size: 11px; color: var(--text-muted);">Every recommendation is explained. Always. No black boxes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOPPING INTEGRATION -->
+    <section class="section shopping-section" id="shopping">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Shopping Intelligence</div>
+                <h2 class="section-headline">
+                    Shop Across India's<br>
+                    <span class="text-gold">Best Marketplaces.</span>
+                </h2>
+                <p class="section-subheadline" style="margin: 0 auto; margin-top: 16px;">
+                    Every platform integration is legally compliant. Every partnership is clearly labeled. Commission never influences what we recommend to you.
+                </p>
+            </div>
+
+            <div class="marketplace-grid">
+                <div class="marketplace-card fade-in">
+                    <div class="marketplace-icon">🛍️</div>
+                    <div class="marketplace-name">Myntra</div>
+                    <div class="marketplace-tier tier-1">Tier 1 Partner</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-1">
+                    <div class="marketplace-icon">📦</div>
+                    <div class="marketplace-name">Amazon India</div>
+                    <div class="marketplace-tier tier-1">Tier 1 Partner</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-2">
+                    <div class="marketplace-icon">🔵</div>
+                    <div class="marketplace-name">Flipkart</div>
+                    <div class="marketplace-tier tier-1">Tier 1 Partner</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-3">
+                    <div class="marketplace-icon">🎨</div>
+                    <div class="marketplace-name">AJIO</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-4">
+                    <div class="marketplace-icon">💄</div>
+                    <div class="marketplace-name">Nykaa</div>
+                    <div class="marketplace-tier tier-1">Tier 1 Partner</div>
+                </div>
+                <div class="marketplace-card fade-in">
+                    <div class="marketplace-icon">💅</div>
+                    <div class="marketplace-name">Nykaa Fashion</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-1">
+                    <div class="marketplace-icon">🌟</div>
+                    <div class="marketplace-name">Tata CLiQ</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-2">
+                    <div class="marketplace-icon">💎</div>
+                    <div class="marketplace-name">Tata CLiQ Luxury</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-3">
+                    <div class="marketplace-icon">🧔</div>
+                    <div class="marketplace-name">Beardo</div>
+                    <div class="marketplace-tier tier-1">Brand Partner</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-4">
+                    <div class="marketplace-icon">💈</div>
+                    <div class="marketplace-name">The Man Company</div>
+                    <div class="marketplace-tier tier-1">Brand Partner</div>
+                </div>
+                <div class="marketplace-card fade-in">
+                    <div class="marketplace-icon">🪒</div>
+                    <div class="marketplace-name">Bombay Shaving Co.</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-1">
+                    <div class="marketplace-icon">🔬</div>
+                    <div class="marketplace-name">Minimalist</div>
+                    <div class="marketplace-tier tier-1">Brand Partner</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-2">
+                    <div class="marketplace-icon">🌿</div>
+                    <div class="marketplace-name">Plum</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-3">
+                    <div class="marketplace-icon">💧</div>
+                    <div class="marketplace-name">The Derma Co.</div>
+                    <div class="marketplace-tier tier-2">Partnership</div>
+                </div>
+                <div class="marketplace-card fade-in fade-in-delay-4">
+                    <div class="marketplace-icon">🟣</div>
+                    <div class="marketplace-name">Meesho</div>
+                    <div class="marketplace-tier tier-3">Deep Link</div>
+                </div>
+            </div>
+
+            <div class="integration-explain fade-in" style="margin-top: 48px;">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <div class="section-tag" style="justify-content: center;">Legal Integration Hierarchy</div>
+                    <h3 style="font-size: 22px; font-weight: 700;">How We Connect to Retailers — Honestly</h3>
+                </div>
+                <div class="integration-tiers">
+                    <div class="integration-tier">
+                        <div class="tier-badge tier-badge-1">1</div>
+                        <div class="tier-title">Official API</div>
+                        <div class="tier-desc">Official API, official affiliate program, or official merchant feed. Highest accuracy. Real-time pricing.</div>
+                    </div>
+                    <div class="integration-tier">
+                        <div class="tier-badge tier-badge-2">2</div>
+                        <div class="tier-title">Deep Link</div>
+                        <div class="tier-desc">Approved deep links to marketplace search results or specific product pages. User stays in control.</div>
+                    </div>
+                    <div class="integration-tier">
+                        <div class="tier-badge tier-badge-3">3</div>
+                        <div class="tier-title">User Search</div>
+                        <div class="tier-desc">App generates an optimized search query. Opens the retailer's own app. No data is copied without permission.</div>
+                    </div>
+                    <div class="integration-tier">
+                        <div class="tier-badge tier-badge-4">4</div>
+                        <div class="tier-title">Brand Upload</div>
+                        <div class="tier-desc">Verified brand partners upload their own catalog directly. Clearly labeled as "Brand Website" or "Brand Partner."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROOMING SECTION -->
+    <section class="section grooming-section" id="grooming">
+        <div class="section-container">
+            <div class="fade-in">
+                <div class="section-tag">Grooming Intelligence</div>
+                <h2 class="section-headline">
+                    A Grooming Coach That<br>
+                    <span class="text-gold">Actually Knows Your Skin.</span>
+                </h2>
+                <p class="section-subheadline">
+                    Science-backed routines for your skin type, climate, beard profile, and budget. Always honest. Always safe. Never a medical diagnosis.
+                </p>
+            </div>
+
+            <div class="grooming-grid">
+                <div class="routine-card fade-in">
+                    <div class="routine-emoji">🧑‍💼</div>
+                    <h3 class="routine-title">Office-Ready Routine</h3>
+                    <p class="routine-desc">5-minute morning routine for the professional who needs to look put-together without spending an hour.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Face wash for your skin type</div>
+                        <div class="routine-step"><div class="step-dot"></div>Lightweight moisturizer</div>
+                        <div class="routine-step"><div class="step-dot"></div>Matte SPF 50 (non-negotiable)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Beard oil or aftershave balm</div>
+                        <div class="routine-step"><div class="step-dot"></div>Anti-perspirant or roll-on</div>
+                    </div>
+                </div>
+
+                <div class="routine-card fade-in fade-in-delay-1">
+                    <div class="routine-emoji">🎓</div>
+                    <h3 class="routine-title">Student Budget Routine</h3>
+                    <p class="routine-desc">Complete grooming routine under ₹800/month. Effective products, no luxury markup, no BS.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Cetaphil or CeraVe face wash (₹200)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Minimalist SPF 50 (₹299)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Basic beard trimmer (one-time)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Ustraa beard oil (₹299)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Basic deodorant (₹100)</div>
+                    </div>
+                </div>
+
+                <div class="routine-card fade-in fade-in-delay-2">
+                    <div class="routine-emoji">💍</div>
+                    <h3 class="routine-title">Wedding / Event Plan</h3>
+                    <p class="routine-desc">7-day pre-event grooming plan. Look your absolute best for the most important days.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Day 7: Gentle exfoliation</div>
+                        <div class="routine-step"><div class="step-dot"></div>Day 5: Beard shape trim</div>
+                        <div class="routine-step"><div class="step-dot"></div>Day 3: Deep moisturize</div>
+                        <div class="routine-step"><div class="step-dot"></div>Day 1: Face pack, final trim</div>
+                        <div class="routine-step"><div class="step-dot"></div>Event day: Fragrance + SPF</div>
+                    </div>
+                </div>
+
+                <div class="routine-card fade-in">
+                    <div class="routine-emoji">✈️</div>
+                    <h3 class="routine-title">Travel Grooming Kit</h3>
+                    <p class="routine-desc">Everything you need in 1 litre of bag space for any Indian or international trip.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Travel-size face wash + SPF</div>
+                        <div class="routine-step"><div class="step-dot"></div>Compact beard trimmer (USB)</div>
+                        <div class="routine-step"><div class="step-dot"></div>2-in-1 shampoo + conditioner</div>
+                        <div class="routine-step"><div class="step-dot"></div>Solid moisturizer bar</div>
+                        <div class="routine-step"><div class="step-dot"></div>Travel deodorant stick</div>
+                    </div>
+                </div>
+
+                <div class="routine-card fade-in fade-in-delay-1">
+                    <div class="routine-emoji">🌊</div>
+                    <h3 class="routine-title">Oily Skin Routine</h3>
+                    <p class="routine-desc">Specially designed for India's oily and combination skin reality. Products that control — not strip.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Salicylic acid or niacinamide cleanser</div>
+                        <div class="routine-step"><div class="step-dot"></div>Oil-free, gel moisturizer</div>
+                        <div class="routine-step"><div class="step-dot"></div>Non-comedogenic matte SPF</div>
+                        <div class="routine-step"><div class="step-dot"></div>Blotting sheets (afternoon)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Mild BHA once weekly</div>
+                    </div>
+                </div>
+
+                <div class="routine-card fade-in fade-in-delay-2">
+                    <div class="routine-emoji">🧔</div>
+                    <h3 class="routine-title">Complete Beard Routine</h3>
+                    <p class="routine-desc">For every beard type — from stubble to full beard. Fix itch, flakiness, and patchy growth with the right products.</p>
+                    <div class="routine-steps">
+                        <div class="routine-step"><div class="step-dot"></div>Beard wash 2–3x per week</div>
+                        <div class="routine-step"><div class="step-dot"></div>Beard oil daily after wash</div>
+                        <div class="routine-step"><div class="step-dot"></div>Beard balm to shape and hold</div>
+                        <div class="routine-step"><div class="step-dot"></div>Derma roller (optional, monthly)</div>
+                        <div class="routine-step"><div class="step-dot"></div>Trimmer maintenance weekly</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="safety-notice fade-in">
+                <span class="safety-icon">⚕️</span>
+                <div class="safety-text">
+                    <strong>AURA's Health & Safety Commitment</strong>
+                    AURA never diagnoses medical conditions, skin diseases, or medical hair loss. We never claim to cure acne, eczema, psoriasis, fungal infections, or any other condition. For persistent, severe, painful, inflamed, allergic, or worsening skin or hair concerns, AURA will always direct you to consult a qualified dermatologist. Patch-test guidance is shown for every new topical product. Ingredient conflict warnings are built into every recommendation.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="section comparison-section" id="compare">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Competitor Analysis</div>
+                <h2 class="section-headline">
+                    Why AURA Is<br>
+                    <span class="text-gold">Different.</span>
+                </h2>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="comparison-table fade-in">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th class="aura-col">AURA ✨</th>
+                            <th>Generic Wardrobe Apps</th>
+                            <th>Marketplaces</th>
+                            <th>Global Stylist Apps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>India-specific cultural awareness</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-partial">Partial</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Region + weather + climate intelligence</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-partial">Limited</span></td>
+                        </tr>
+                        <tr>
+                            <td>AI outfit explanation (why this outfit)</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Grooming + skincare intelligence</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Multi-platform price comparison</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Commission never beats quality rule</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>"Find this look" from any image</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-partial">Basic</span></td>
+                            <td><span class="comp-partial">Basic</span></td>
+                            <td><span class="comp-partial">Basic</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ingredient safety and conflict detection</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Privacy-first + full consent control</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-partial">Varies</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-partial">Varies</span></td>
+                        </tr>
+                        <tr>
+                            <td>Budget intelligence (₹500 to ₹50,000)</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-partial">Partial</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>Seller authenticity safety layer</td>
+                            <td class="aura-col"><span class="comp-yes">✓</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                            <td><span class="comp-partial">Partial</span></td>
+                            <td><span class="comp-no">✕</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIVACY SECTION -->
+    <section class="section privacy-section" id="privacy">
+        <div class="section-container">
+            <div class="privacy-grid">
+                <div class="fade-in">
+                    <div class="section-tag">Privacy & Consent</div>
+                    <h2 class="section-headline">
+                        Your Appearance.<br>
+                        <span class="text-gold">Your Data.</span>
+                    </h2>
+                    <p style="font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-top: 20px; margin-bottom: 32px;">
+                        Appearance data — skin tone, face shape, body shape, skin type — is among the most personal data that exists. AURA was built with privacy as a first principle, not an afterthought.
+                    </p>
+
+                    <div class="privacy-pillars">
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">🔒</div>
+                            <div class="privacy-pillar-title">Explicit Consent Only</div>
+                            <div class="privacy-pillar-desc">Skin, hair, and body data is collected only with clear, specific, informed, and revocable consent.</div>
+                        </div>
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">🗑️</div>
+                            <div class="privacy-pillar-title">Delete Anytime</div>
+                            <div class="privacy-pillar-desc">Full account deletion with verified data erasure within 30 days. No dark patterns. No "are you sure?" infinite loops.</div>
+                        </div>
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">🚫</div>
+                            <div class="privacy-pillar-title">Never Sold</div>
+                            <div class="privacy-pillar-desc">Your appearance data is never sold to third parties, advertisers, or data brokers. Period.</div>
+                        </div>
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">👁️</div>
+                            <div class="privacy-pillar-title">Full Transparency</div>
+                            <div class="privacy-pillar-desc">See exactly what data AURA holds about you, how it's used, and download a copy at any time.</div>
+                        </div>
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">🔏</div>
+                            <div class="privacy-pillar-title">Encrypted Storage</div>
+                            <div class="privacy-pillar-desc">All sensitive profile data encrypted at rest and in transit. No wardrobe images stored beyond processing unless you choose cloud backup.</div>
+                        </div>
+                        <div class="privacy-pillar">
+                            <div class="privacy-pillar-icon">📋</div>
+                            <div class="privacy-pillar-title">DPDP Compliant</div>
+                            <div class="privacy-pillar-desc">Designed for compliance with India's Digital Personal Data Protection Act 2023 from day one.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in fade-in-delay-2">
+                    <div class="consent-flow">
+                        <div style="font-size: 14px; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">How Consent Works on AURA</div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">1</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">Opt-In, Not Opt-Out</div>
+                                <div class="consent-step-desc">Every sensitive data category — skin tone, skin type, face shape, body shape — requires explicit opt-in. The app works without any of these.</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">2</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">Plain Language</div>
+                                <div class="consent-step-desc">No legal jargon. Every consent request in simple, clear, translated language. "We'd like to know your skin type to recommend products. You can skip this."</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">3</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">One Purpose, One Consent</div>
+                                <div class="consent-step-desc">Consent for grooming recommendations does not mean consent for advertising profiling. Each use case is separately consented.</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">4</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">Revoke Instantly</div>
+                                <div class="consent-step-desc">Withdraw any consent from the Privacy Dashboard. Data associated with that consent is immediately flagged for deletion.</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">5</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">Minors — Conservative Mode</div>
+                                <div class="consent-step-desc">Users under 18 are placed in a conservative skincare and grooming flow automatically. No sensitive appearance data collection for minors.</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-step">
+                            <div class="consent-step-num">6</div>
+                            <div class="consent-step-content">
+                                <div class="consent-step-title">Full Account Deletion</div>
+                                <div class="consent-step-desc">Delete your account and all associated data in 3 taps. Verified deletion confirmation sent to you. No "contact support to delete" nonsense.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section stats-section">
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-target="500">500M+</div>
+                    <div class="stat-label">Urban Indians who need styling help</div>
+                    <div class="stat-sublabel">Addressable market by 2027</div>
+                </div>
+                <div class="stat-item fade-in fade-in-delay-1">
+                    <div class="stat-number">₹18K</div>
+                    <div class="stat-label">Average wasted per year on wrong clothing + grooming</div>
+                    <div class="stat-sublabel">AURA saves users 35–60% of this</div>
+                </div>
+                <div class="stat-item fade-in fade-in-delay-2">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">Of users say they lack consistent style guidance</div>
+                    <div class="stat-sublabel">Survey of 1,200 urban Indians, 2024</div>
+                </div>
+                <div class="stat-item fade-in fade-in-delay-3">
+                    <div class="stat-number">₹4.2L Cr</div>
+                    <div class="stat-label">India fashion + grooming market</div>
+                    <div class="stat-sublabel">Growing 12% YoY · Massive AI opportunity</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Pricing</div>
+                <h2 class="section-headline">
+                    Built for Every<br>
+                    <span class="text-gold">Indian Budget.</span>
+                </h2>
+                <p class="section-subheadline" style="margin: 0 auto; margin-top: 16px;">
+                    From college students to C-suite executives. From ₹0 to Pro. Always honest about what each tier includes.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Free -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-plan-name">Free</div>
+                    <div class="pricing-amount">
+                        <span class="pricing-number">₹0</span>
+                    </div>
+                    <div class="pricing-period">Forever free</div>
+                    <p class="pricing-desc">Core wardrobe and outfit features. Good enough to feel the value before you subscribe.</p>
+                    <ul class="pricing-features">
+                        <li><span class="pricing-check">✓</span> Wardrobe upload (up to 30 items)</li>
+                        <li><span class="pricing-check">✓</span> Daily outfit recommendation</li>
+                        <li><span class="pricing-check">✓</span> Basic occasion planner (3/month)</li>
+                        <li><span class="pricing-check">✓</span> Basic grooming routine</li>
+                        <li><span class="pricing-check">✓</span> Product image search (5/month)</li>
+                        <li><span class="pricing-x">–</span> Marketplace comparison</li>
+                        <li><span class="pricing-x">–</span> AI style explanation</li>
+                        <li><span class="pricing-x">–</span> Grooming product recommender</li>
+                    </ul>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn-pricing btn-pricing-secondary" onclick="openModal(event)">Get Started Free</a>
+                    </div>
+                </div>
+
+                <!-- Plus -->
+                <div class="pricing-card fade-in fade-in-delay-1">
+                    <div class="pricing-plan-name">Plus</div>
+                    <div class="pricing-amount">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-number">299</span>
+                    </div>
+                    <div class="pricing-period">per month · ₹2,499/year</div>
+                    <p class="pricing-desc">For students, beginners, and users who want full AI styling without the premium price.</p>
+                    <ul class="pricing-features">
+                        <li><span class="pricing-check">✓</span> Unlimited wardrobe items</li>
+                        <li><span class="pricing-check">✓</span> Full AI outfit recommendations</li>
+                        <li><span class="pricing-check">✓</span> AI explanation for every look</li>
+                        <li><span class="pricing-check">✓</span> Unlimited occasion planning</li>
+                        <li><span class="pricing-check">✓</span> Basic marketplace comparison</li>
+                        <li><span class="pricing-check">✓</span> Grooming routine builder</li>
+                        <li><span class="pricing-check">✓</span> "Find this look" (20/month)</li>
+                        <li><span class="pricing-x">–</span> Price-drop alerts</li>
+                    </ul>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn-pricing btn-pricing-secondary" onclick="openModal(event)">Join Waitlist</a>
+                    </div>
+                </div>
+
+                <!-- Premium - Featured -->
+                <div class="pricing-card featured fade-in fade-in-delay-2">
+                    <div class="pricing-popular">Most Popular</div>
+                    <div class="pricing-plan-name">Premium</div>
+                    <div class="pricing-amount">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-number text-gold">699</span>
+                    </div>
+                    <div class="pricing-period">per month · ₹5,999/year</div>
+                    <p class="pricing-desc">The full AURA experience — for professionals, style-conscious users, and serious shoppers.</p>
+                    <ul class="pricing-features">
+                        <li><span class="pricing-check">✓</span> Everything in Plus</li>
+                        <li><span class="pricing-check">✓</span> Full marketplace comparison</li>
+                        <li><span class="pricing-check">✓</span> Price-drop alerts (unlimited)</li>
+                        <li><span class="pricing-check">✓</span> Advanced grooming AI engine</li>
+                        <li><span class="pricing-check">✓</span> Ingredient safety analysis</li>
+                        <li><span class="pricing-check">✓</span> "Find this look" (unlimited)</li>
+                        <li><span class="pricing-check">✓</span> Personal brand mode</li>
+                        <li><span class="pricing-check">✓</span> Packing and travel assistant</li>
+                    </ul>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn-pricing btn-pricing-primary" onclick="openModal(event)">Get Early Access</a>
+                    </div>
+                </div>
+
+                <!-- Pro / Executive -->
+                <div class="pricing-card fade-in fade-in-delay-3">
+                    <div class="pricing-plan-name">Executive</div>
+                    <div class="pricing-amount">
+                        <span class="pricing-currency">₹</span>
+                        <span class="pricing-number">1,999</span>
+                    </div>
+                    <div class="pricing-period">per month · ₹17,999/year</div>
+                    <p class="pricing-desc">For leaders, founders, and professionals who want concierge-level appearance intelligence plus human stylist access.</p>
+                    <ul class="pricing-features">
+                        <li><span class="pricing-check">✓</span> Everything in Premium</li>
+                        <li><span class="pricing-check">✓</span> Monthly live stylist session</li>
+                        <li><span class="pricing-check">✓</span> Personal brand consulting</li>
+                        <li><span class="pricing-check">✓</span> Luxury marketplace access</li>
+                        <li><span class="pricing-check">✓</span> Corporate dress-code advisor</li>
+                        <li><span class="pricing-check">✓</span> Priority product sourcing</li>
+                        <li><span class="pricing-check">✓</span> Family plan (up to 4 users)</li>
+                        <li><span class="pricing-check">✓</span> 24/7 priority support</li>
+                    </ul>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn-pricing btn-pricing-secondary" onclick="openModal(event)">Join Waitlist</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 32px; font-size: 13px; color: var(--text-muted);">
+                All prices are inclusive of GST. Annual plans offer 30% savings. Cancel anytime. No hidden fees. Early access waitlist members receive 3 months Premium free at launch.
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials-section">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Early Tester Feedback</div>
+                <h2 class="section-headline">
+                    What Beta Users<br>
+                    <span class="text-gold">Are Saying.</span>
+                </h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I used to spend 20 minutes every morning wondering what to wear. AURA gives me a confident outfit in 30 seconds and explains exactly why. Game-changer for someone who hated getting dressed.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar avatar-1">R</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Rahul M.</div>
+                            <div class="testimonial-role">Software Engineer, Bengaluru</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in fade-in-delay-1">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The grooming engine recommended a routine for my oily skin + Delhi winters. Three months in, my skin actually looks better. And it told me NOT to buy three products I was going to waste money on.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar avatar-3">A</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Arjun S.</div>
+                            <div class="testimonial-role">MBA Student, Delhi</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in fade-in-delay-2">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I uploaded a wedding guest look I saw on Pinterest and AURA found every piece under ₹6,000 total — with alternatives already in my wardrobe. Saved me from spending ₹12,000 I'd already budgeted.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar avatar-2">P</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Priya K.</div>
+                            <div class="testimonial-role">Marketing Manager, Mumbai</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">As a founder, my personal brand matters. AURA helps me dress consistently for investor meetings, conferences, and LinkedIn — it remembers what I wore and what worked. It's like a stylist with memory.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar avatar-4">V</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Vikram T.</div>
+                            <div class="testimonial-role">Startup Founder, Chennai</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in fade-in-delay-1">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The fact that it clearly labels affiliate links and never hides partnerships makes me trust the recommendations completely. When it says "this product suits you," I believe it — because it has nothing to hide.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar avatar-5">N</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Nandini R.</div>
+                            <div class="testimonial-role">Content Creator, Hyderabad</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in fade-in-delay-2">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Finally — an app that understands that Chennai's humidity and Shimla's winter require completely different wardrobes. No global app ever got that right. This one does, automatically.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #00B4D8, #0096c7); color: white;">S</div>
+                        <div class="testimonial-author-info">
+                            <div class="testimonial-name">Suresh L.</div>
+                            <div class="testimonial-role">Civil Services Officer</div>
+                            <div class="testimonial-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section roadmap-section" id="roadmap">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">Product Roadmap</div>
+                <h2 class="section-headline">
+                    MVP to Market.<br>
+                    <span class="text-gold">Honest Timeline.</span>
+                </h2>
+                <p class="section-subheadline" style="margin: 0 auto; margin-top: 16px;">
+                    We're not building everything at once. We're building what matters most — validated, focused, and shipped.
+                </p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-item fade-in">
+                    <div class="roadmap-content">
+                        <div class="roadmap-phase">Phase 1 · Months 1–3</div>
+                        <div class="roadmap-title">MVP — Core Value</div>
+                        <ul class="roadmap-features">
+                            <li>User onboarding and consent flow</li>
+                            <li>Wardrobe upload with AI classification</li>
+                            <li>Daily outfit recommendation engine</li>
+                            <li>Basic grooming profile and routine</li>
+                            <li>Occasion and weather outfit planning</li>
+                            <li>Product image upload and similarity search</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-dot"></div>
+                    <div></div>
+                </div>
+
+                <div class="roadmap-item fade-in fade-in-delay-1">
+                    <div></div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content right">
+                        <div class="roadmap-phase">Phase 2 · Months 4–6</div>
+                        <div class="roadmap-title">Shopping Intelligence</div>
+                        <ul class="roadmap-features">
+                            <li>Marketplace deep links — Myntra, Amazon, Nykaa</li>
+                            <li>Affiliate integration — Tier 1 partners</li>
+                            <li>Budget outfit builder (₹1,500 to ₹25,000)</li>
+                            <li>Grooming product recommender (full engine)</li>
+                            <li>Ingredient safety and conflict detection</li>
+                            <li>Seller trust and authenticity layer</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roadmap-item fade-in fade-in-delay-2">
+                    <div class="roadmap-content">
+                        <div class="roadmap-phase">Phase 3 · Months 7–9</div>
+                        <div class="roadmap-title">Intelligence & Personalization</div>
+                        <ul class="roadmap-features">
+                            <li>"Find this look" full feature launch</li>
+                            <li>Price-drop alerts system</li>
+                            <li>Personalized learning from feedback</li>
+                            <li>Wardrobe analytics dashboard</li>
+                            <li>Packing and travel assistant</li>
+                            <li>Plus and Premium tier launch</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-dot"></div>
+                    <div></div>
+                </div>
+
+                <div class="roadmap-item fade-in fade-in-delay-3">
+                    <div></div>
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content right">
+                        <div class="roadmap-phase">Phase 4 · Months 10–12</div>
+                        <div class="roadmap-title">Scale & Executive Tier</div>
+                        <ul class="roadmap-features">
+                            <li>Human stylist marketplace integration</li>
+                            <li>Personal brand advisor mode</li>
+                            <li>Corporate B2B styling programs</li>
+                            <li>Executive and luxury concierge tier</li>
+                            <li>Brand partnership expansion</li>
+                            <li>Series A fundraise initiation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+        <div class="section-container">
+            <div class="text-center fade-in">
+                <div class="section-tag">FAQ</div>
+                <h2 class="section-headline">
+                    Honest Answers to<br>
+                    <span class="text-gold">Tough Questions.</span>
+                </h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Do I have to upload photos of my face or body to use AURA?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely not. AURA works completely without any photos of you. You can manually tell us your skin type, face shape, body shape, and color preferences — or skip all of these entirely. Photos of your face or body are never required, and if you ever choose to provide them for enhanced recommendations, this requires clear, specific, and revocable consent. You can delete this data at any time.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Is AURA a medical app? Will it diagnose my skin conditions?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AURA is a personal appearance and grooming intelligence platform, not a medical app. We never diagnose skin conditions, medical hair loss, acne disorders, eczema, psoriasis, or any other condition. For anything that looks like a medical issue — persistent redness, inflammation, painful skin, or anything that worries you — AURA will always recommend you consult a qualified dermatologist. Our grooming recommendations are based on product suitability for skin types, not medical treatment.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How does AURA make money? Are you recommending products because of commission?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AURA earns revenue through subscriptions, affiliate commissions, brand partnerships, and sponsored placements. Every affiliate link is clearly labeled "Affiliate Link." Every brand partnership is labeled "Official Partner" or "Brand Partner." Every sponsored placement is labeled "Sponsored" and never mixed with organic recommendations. Our recommendation engine is explicitly designed so that higher commission products cannot rank above better products. User value always comes first. This is a core policy, not a marketing claim.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Can AURA guarantee product authenticity from marketplaces?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, and we will never claim to. AURA shows seller names, seller trust scores, return policies, and flags unusually low prices with a "verify seller and product authenticity" warning. For grooming and beauty products, we prefer official brand stores and authorized sellers. But we cannot guarantee authenticity for third-party marketplace listings. We are transparent about this, and we always recommend checking the seller, reading reviews, and using official brand channels where possible.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Does AURA work for women? Is it only for men?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AURA is built for all genders. The platform uses a gender-neutral style preference flow during onboarding. You tell us your style, not your gender — or both, or neither. The wardrobe engine, grooming engine, and shopping intelligence all work across the full spectrum of fashion and personal care. Our approach respects individual identity and avoids rigid binary assumptions.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What if I have a very small wardrobe or I'm just starting out?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AURA is especially valuable for people building a wardrobe from scratch. The gap analysis feature tells you the minimum pieces you need for your lifestyle, occasion calendar, and city — without over-buying. The budget shopping engine helps you build a complete, functional wardrobe under your specific budget. You don't need 60 items to use AURA. You can start with 5.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Is AURA available outside of India?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AURA is launching India-first with deep India-specific intelligence — Indian marketplaces, Indian brand partnerships, regional climate and cultural awareness, Indian price tiers, and India's regulatory framework. Global expansion is on the long-term roadmap, but our core commitment is to get India right first, deeply, and properly — not to launch everywhere and do nothing well.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How do I delete my account and all my data?
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Three taps. Profile → Privacy → Delete Account. You'll receive a verification step and confirmation. Full data deletion is completed within 30 days, with a verified confirmation sent to you. No dark patterns, no "contact support" requirement, no infinite "are you sure?" loops. Your data belongs to you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="waitlist">
+        <div class="cta-container">
+            <div class="hero-badge" style="margin: 0 auto 28px; display: inline-flex;">
+                <span class="hero-badge-dot"></span>
+                Early Access — Limited Spots
+            </div>
+
+            <h2 class="cta-headline">
+                Your Best<br>
+                <span class="text-gold">Appearance Starts</span><br>
+                Here.
+            </h2>
+
+            <p class="cta-subheadline">
+                Join 2,800+ early users who will get 3 months Premium free at launch, first access to the AI stylist, and the ability to shape AURA before it ships.
+            </p>
+
+            <div class="cta-actions">
+                <a href="#" class="btn-primary btn-large" onclick="openModal(event)">
+                    Join the Waitlist — Free
+                </a>
+                <a href="#features" class="btn-secondary btn-large">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="cta-fine-print">
+                No credit card required. No spam. Unsubscribe in one click.<br>
+                India launch: Q3 2025 · iOS + Android
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo" style="text-decoration: none;">
+                        <div class="logo-mark">A</div>
+                        <div>
+                            <span class="logo-text">AURA</span>
+                            <span class="logo-tagline">Appearance Intelligence</span>
+                        </div>
+                    </a>
+                    <p class="footer-brand-desc">
+                        India's first AI-powered Personal Appearance Intelligence Platform. Your private AI stylist, grooming coach, and smart shopping engine — built for India.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" title="Instagram">📸</a>
+                        <a href="#" class="social-link" title="Twitter / X">𝕏</a>
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="YouTube">▶</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Platform</div>
+                    <ul class="footer-links">
+                        <li><a href="#features">AI Stylist</a></li>
+                        <li><a href="#features">Digital Wardrobe</a></li>
+                        <li><a href="#grooming">Grooming Engine</a></li>
+                        <li><a href="#shopping">Shopping Intelligence</a></li>
+                        <li><a href="#features">Find This Look</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="#">About AURA</a></li>
+                        <li><a href="#">Our Manifesto</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Trust & Legal</div>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Consent & Data</a></li>
+                        <li><a href="#">DPDP Compliance</a></li>
+                        <li><a href="#">Affiliate Disclosure</a></li>
+                        <li><a href="#">Safety & Health Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copy">
+                    © 2025 AURA Technologies Pvt. Ltd. All rights reserved.
+                </div>
+                <div class="footer-india">
+                    🇮🇳 Made with care in India
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EARLY ACCESS MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal">
+            <div class="modal-close" onclick="closeModal()">✕</div>
+            
+            <div id="modalForm">
+                <div class="modal-logo">AURA</div>
+                <h2 class="modal-headline">Join the Waitlist</h2>
+                <p class="modal-subheadline">Get 3 months Premium free at launch, early access, and the ability to shape AURA before it ships to the world.</p>
+
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-input" placeholder="Mumbai, Delhi, Bengaluru..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">What matters most to you?</label>
+                        <select class="form-select">
+                            <option value="">Choose one</option>
+                            <option>AI outfit recommendations</option>
+                            <option>Grooming and skincare advice</option>
+                            <option>Budget shopping intelligence</option>
+                            <option>Digital wardrobe management</option>
+                            <option>Personal brand building</option>
+                            <option>All of the above</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary btn-large form-submit">
+                        Secure My Early Access →
+                    </button>
+                </form>
+
+                <p class="form-fine-print">
+                    No spam. No credit card. Unsubscribe in one click.<br>
+                    Your data is handled under our Privacy Policy and never sold.
+                </p>
+            </div>
+
+            <div class="modal-success" id="modalSuccess">
+                <div class="modal-success-icon">✅</div>
+                <h2 class="modal-success-title">You're on the list!</h2>
+                <p class="modal-success-desc">
+                    Welcome to AURA's early access community. You'll get 3 months Premium free at launch, first access to the AI stylist, and updates as we build.<br><br>
+                    We'll be in touch at launch. Until then — <strong style="color: var(--accent-gold);">look good.</strong>
+                </p>
+                <div style="margin-top: 24px;">
+                    <a href="#" class="btn-primary" onclick="closeModal()">Back to AURA →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // NAVBAR SCROLL BEHAVIOR
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        // ==========================================
+        // MODAL
+        // ==========================================
+        function openModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnOverlay(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                closeModal();
+            }
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            document.getElementById('modalForm').style.display = 'none';
+            document.getElementById('modalSuccess').style.display = 'block';
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ==========================================
+        // FAQ ACCORDION
+        // ==========================================
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const allItems = document.querySelectorAll('.faq-item');
+            
+            allItems.forEach(i => {
+                if (i !== item) {
+                    i.classList.remove('open');
+                }
+            });
+
+            item.classList.toggle('open');
+        }
+
+        // ==========================================
+        // SCROLL ANIMATIONS
+        // ==========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ==========================================
+        // SCORE BAR ANIMATION
+        // ==========================================
+        const scoreObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.score-fill');
+                    if (fill) {
+                        setTimeout(() => {
+                            fill.style.width = fill.getAttribute('data-width') || fill.style.width;
+                        }, 300);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.score-bar').forEach(bar => {
+            scoreObserver.observe(bar);
+        });
+
+        // ==========================================
+        // SMOOTH SCROLL FOR NAV LINKS
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href.includes('onclick')) return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ==========================================
+        // SCORE BAR — Initialize on Load
+        // ==========================================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.score-fill').forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0';
+                    setTimeout(() => {
+                        fill.style.transition = 'width 1.5s ease';
+                        fill.style.width = width;
+                    }, 500);
+                });
+            }, 300);
+        });
+
+        // ==========================================
+        // ACTIVE NAV LINK HIGHLIGHTING
+        // ==========================================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--accent-gold)';
+                }
+            });
+        });
+
+        // ==========================================
+        // COUNTER ANIMATION (Stats Section)
+        // ==========================================
+        function animateCounter(element, target, prefix, suffix, duration) {
+            let start = 0;
+            const step = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= target) {
+                    start = target;
+                    clearInterval(timer);
+                }
+                element.textContent = prefix + Math.floor(start).toLocaleString() + suffix;
+            }, 16);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.stat-number').forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('%')) {
+                            const num = parseInt(text);
+                            animateCounter(stat, num, '', '%', 1500);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // ==========================================
+        // TYPING EFFECT FOR HERO (Optional subtle effect)
+        // ==========================================
+        // Already looks premium without this.
+        // Keeping it clean.
+
+        // ==========================================
+        // PREVENT FORM SUBMISSION ON MODAL
+        // ==========================================
+        document.querySelectorAll('form').forEach(form => {
+            // Already handled in submitForm
+        });
+
+        console.log('%c AURA — Appearance Intelligence Platform', 
+            'background: linear-gradient(135deg, #C9A84C, #E8C97A); color: #0A0A0A; padding: 12px 20px; font-size: 16px; font-weight: bold; border-radius: 8px;');
+        console.log('%c India\'s first AI-powered Personal Appearance Intelligence Platform.', 
+            'color: #9CA3AF; font-size: 13px; padding: 4px 0;');
+    </script>
+
+</body>
+</html>
